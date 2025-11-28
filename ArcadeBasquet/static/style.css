@@ -1,0 +1,759 @@
+/* Fuente */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Reset y variables */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root{
+  --bg-1: #05060a;
+  --bg-2: #0a0c14;
+  --txt-1: #e8eefc;
+  --txt-2: #a8b2d1;
+  --accent-1: #7c4dff; /* violeta */
+  --accent-2: #21d4fd; /* celeste */
+  --accent-3: #ff7ab6; /* rosa */
+  --success: #33d69f;
+  --danger: #ff5a5f;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --shadow: 0 10px 30px rgba(0,0,0,.6);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
+}
+
+/* Fondo con “nebulosa” */
+body{
+  font-family: "Outfit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--txt-1);
+  background:
+    radial-gradient(1200px 800px at 20% -20%, rgba(33,212,253,.18), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(124,77,255,.18), transparent 60%),
+    radial-gradient(800px 600px at -10% 90%, rgba(255,122,182,.15), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  min-height: 100svh;
+}
+
+/* Contenedor principal (aplica a tu <div> de cada página) */
+body > div{
+  width: min(100%, 1020px);
+  margin: clamp(18px, 6vw, 48px) auto;
+  padding: clamp(16px, 3.5vw, 32px);
+}
+
+/* Títulos */
+h1{
+  font-weight: 800;
+  letter-spacing: .4px;
+  line-height: 1.05;
+  font-size: clamp(28px, 4vw, 44px);
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Descripciones / texto secundario */
+p, .muted{
+  color: var(--txt-2);
+}
+
+
+/* Input */
+input[type="text"]{
+  height: 52px;
+  padding: 0 16px 0 18px;
+  border-radius: var(--radius);
+  background: rgba(12,14,24,.75);
+  color: var(--txt-1);
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 16px;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .06s ease;
+}
+
+input[type="text"]::placeholder{
+  color: #8f98b3;
+}
+
+input[type="text"]:focus{
+  border-color: color-mix(in oklab, var(--accent-2) 60%, white 5%);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--accent-2) 18%, transparent),
+    0 10px 24px rgba(0,0,0,.35);
+}
+
+/* Botón */
+button{
+  height: 52px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  color: #0b0d14;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+  box-shadow:
+    0 10px 24px rgba(33,212,253,.22),
+    0 6px 16px rgba(124,77,255,.24);
+  transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+button:active{
+  transform: translateY(1px) scale(.995);
+}
+
+/* Mensaje de respuesta */
+#respuesta{
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* Estados de error (por si los usás a futuro) */
+.is-error{
+  border-color: color-mix(in oklab, var(--danger) 60%, white 5%) !important;
+}
+.error-text{
+  color: var(--danger);
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ---------- Tablas (ranking / stats) ---------- */
+table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead th{
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  background: linear-gradient(180deg, rgba(124,77,255,.22), rgba(124,77,255,.08));
+  color: var(--txt-1);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tbody td{
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--txt-1);
+}
+
+tbody tr:nth-child(odd) td{
+  background: rgba(255,255,255,0.02);
+}
+
+tbody tr:hover td{
+  background: rgba(124,77,255,0.08);
+}
+
+/* Badges útiles para posiciones */
+.badge{
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+}
+
+.badge--gold{
+  background: linear-gradient(135deg, #ffd700, #ffb703);
+  color: #1a1300;
+}
+.badge--silver{
+  background: linear-gradient(135deg, #c0c0c0, #d8d8d8);
+  color: #141414;
+}
+.badge--bronze{
+  background: linear-gradient(135deg, #cd7f32, #e19a57);
+  color: #1a0f05;
+}
+
+/* ---------- Enlaces utilitarios ---------- */
+a{
+  color: var(--accent-2);
+  text-decoration: none;
+}
+a:hover{
+  text-decoration: underline;
+}
+
+/* ---------- Utilidades ---------- */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.grid{
+  display: grid;
+  gap: 16px;
+}
+.grid--2{ grid-template-columns: repeat(2, 1fr); }
+.grid--3{ grid-template-columns: repeat(3, 1fr); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px){
+  form{
+    grid-template-columns: 1fr;
+  }
+  button{
+    width: 100%;
+  }
+}
+
+
+
+/*ESTILO BASKET*/
+/* ------------------------------
+   Top Básquet Arcade – Tema Basket
+   ------------------------------ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+   /* Reset */
+   *,
+   *::before,
+   *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+   }
+   
+   :root{
+     --bg-1: #0b0b0b;
+     --bg-2: #141414;
+     --txt-1: #ffffff;
+     --txt-2: #b3b3b3;
+     --accent-1: #ff7b00; /* naranja principal */
+     --accent-2: #ff5500; /* naranja más intenso */
+     --border: rgba(255,255,255,0.08);
+     --card: rgba(255,255,255,0.05);
+     --shadow: 0 8px 24px rgba(0,0,0,0.6);
+     --radius: 18px;
+     --radius-lg: 26px;
+   }
+   
+   /* Fondo con degradado tenue */
+   body{
+     font-family: "Outfit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+     color: var(--txt-1);
+     background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+     min-height: 100svh;
+   }
+   
+   body > div{
+     width: min(100%, 1000px);
+     margin: clamp(20px, 6vw, 60px) auto;
+     padding: clamp(16px, 3vw, 28px);
+   }
+   
+   /* Título principal */
+   h1{
+     font-weight: 900;
+     font-size: clamp(28px, 4vw, 48px);
+     margin-bottom: 18px;
+     letter-spacing: 1.5px;
+     text-transform: uppercase;
+     color: var(--accent-1);
+     text-shadow: 0 0 12px rgba(255,123,0,0.7);
+   }
+   
+   /* Texto secundario */
+   p, .muted{
+     color: var(--txt-2);
+   }
+   
+   /* Formulario (estilo tarjeta) */
+   form{
+     background: var(--card);
+     border: 1px solid var(--border);
+     border-radius: var(--radius-lg);
+     padding: clamp(16px, 3vw, 28px);
+     box-shadow: var(--shadow);
+     display: grid;
+     grid-template-columns: 1fr auto;
+     align-items: center;
+   }
+   
+   /* Input */
+   input[type="text"]{
+     height: 52px;
+     padding: 0 18px;
+     border-radius: var(--radius);
+     border-bottom-right-radius: 0px;
+     border-top-right-radius: 0px;
+     background: #1b1b1b;
+     color: var(--txt-1);
+     border: 1px solid var(--border);
+     outline: none;
+     font-size: 16px;
+     transition: border-color .2s ease, box-shadow .2s ease;
+   }
+   
+   input[type="text"]::placeholder{
+     color: #777;
+   }
+   
+   input[type="text"]:focus{
+     border-color: var(--accent-1);
+     box-shadow: 0 0 8px var(--accent-1);
+   }
+   
+   
+   /* Botón estilo balón */
+   button{
+     height: 52px;
+     padding: 0 26px;
+     border: none;
+     border-radius: var(--radius);
+     border-top-left-radius: 0px;
+     border-bottom-left-radius: 0px;
+     font-weight: 700;
+     letter-spacing: 1px;
+     text-transform: uppercase;
+     cursor: pointer;
+     color: #000;
+     background: radial-gradient(circle at 30% 30%, #ff9a00, var(--accent-1));
+     box-shadow:
+       inset 0 2px 4px rgba(255,255,255,0.2),
+       0 8px 18px rgba(255,123,0,0.4);
+     transition: transform .08s ease, box-shadow .2s ease;
+   }
+   
+   button:hover{
+     box-shadow:
+       inset 0 1px 2px rgba(167, 100, 0, 0.25),
+       0 6px 12px rgba(255,123,0,0.6);
+   }
+   
+   button:active{
+     transform: translateY(1px) scale(0.98);
+   }
+   
+   /* Mensaje respuesta */
+   #respuesta{
+     margin-top: 14px;
+     font-weight: 700;
+     color: var(--accent-1);
+   }
+   
+   /* Tablas para ranking */
+   table{
+     width: 100%;
+     border-collapse: collapse;
+     margin-top: 22px;
+     background: var(--card);
+     border: 1px solid var(--border);
+     border-radius: var(--radius);
+     overflow: hidden;
+     box-shadow: var(--shadow);
+   }
+   
+   thead th{
+     text-align: left;
+     padding: 14px 16px;
+     font-weight: 900;
+     text-transform: uppercase;
+     font-size: 14px;
+     background: var(--accent-1);
+     color: #000;
+   }
+   
+   tbody td{
+     padding: 14px 16px;
+     border-top: 1px solid var(--border);
+   }
+   
+   tbody tr:nth-child(odd){
+     background: rgba(255,255,255,0.02);
+   }
+   
+   tbody tr:hover{
+     background: rgba(255,123,0,0.1);
+   }
+   
+   /* Podio */
+   .badge{
+     display: inline-block;
+     padding: 6px 10px;
+     border-radius: 999px;
+     font-weight: 800;
+     text-transform: uppercase;
+     font-size: 12px;
+   }
+   
+   .badge--gold{ background: #ffb300; color: #000; }
+   .badge--silver{ background: #c0c0c0; color: #000; }
+   .badge--bronze{ background: #cd7f32; color: #fff; }
+
+      
+    /* Search Header */
+    .search-header {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px 8px;
+      padding-right: 0px;
+      box-shadow: var(--shadow);
+      transition: box-shadow .2s ease, border-color .2s ease;
+      width: 50%;
+    }
+
+    .search-header input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--txt-1);
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+
+    .search-header input::placeholder {
+      color: var(--txt-2);
+    }
+
+    .search-header button {
+      background: radial-gradient(circle at 30% 30%, #ff9a00, var(--accent-1));
+      border: none;
+      width: 100px;
+      height: 3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      color: #000;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2),
+                  0 4px 8px rgba(255,123,0,0.4);
+      transition: transform .1s ease, box-shadow .2s ease;
+      border-radius: 10px;
+    }
+
+    .search-header button:hover {
+      box-shadow: inset 0 1px 2px rgba(167,100,0,0.3),
+                  0 6px 12px rgba(255,123,0,0.6);
+    }
+
+    .search-header:focus-within {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 8px var(--accent-1);
+    }
+
+
+    /* JUGADOR TABLA */
+    /* Tarjeta del jugador */
+.jugador-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* Nombre */
+.jugador-card h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: var(--accent-1);
+  text-shadow: 0 0 8px rgba(255,123,0,0.5);
+}
+
+/* Contenedor puntajes */
+.puntajes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Caja individual */
+.puntaje-box {
+  background: #1b1b1b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--txt-1);
+  min-width: 50px;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1),
+              0 4px 8px rgba(0,0,0,0.4);
+  transition: transform .15s ease;
+}
+
+.puntaje-box:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-1);
+}
+
+.puntaje-box {
+  background: #1b1b1b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-weight: 700;
+  color: var(--txt-1);
+  min-width: 70px;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1),
+              0 4px 8px rgba(0,0,0,0.4);
+  transition: transform .15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.puntaje-score {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--txt-1);
+}
+
+.puntaje-fecha {
+  font-size: 12px;
+  color: var(--txt-2);
+}
+
+/* Nombre alineado a la izquierda */
+.jugador-card h2.jugador-nombre {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: var(--accent-1);
+  text-shadow: 0 0 8px rgba(255,123,0,0.5);
+  text-align: left; /* 👈 alineado a la izquierda */
+}
+
+/* Botón desplegable */
+.toggle-intentos {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: var(--accent-1);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Contenedor oculto */
+.intentos-extra {
+  margin-top: 12px;
+  display: none;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Nombre alineado a la izquierda */
+.jugador-card h2.jugador-nombre {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: var(--accent-1);
+  text-shadow: 0 0 8px rgba(255,123,0,0.5);
+  text-align: left;
+}
+
+/* Botón desplegable: abajo a la derecha */
+.toggle-intentos {
+  margin-top: 8px;
+  margin-left: auto;   /* lo empuja a la derecha */
+  display: block;
+  background: none;
+  border: none;
+  color: var(--accent-1);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: right;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.toggle-intentos:hover {
+  opacity: 1;
+}
+
+/* Contenedor extra con animación */
+.intentos-extra {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.35s ease;
+  opacity: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.intentos-extra.abierto {
+  max-height: 500px; /* suficiente para mostrar muchos intentos */
+  opacity: 1;
+}
+
+/* Intentos principales: grilla que ocupa todo el ancho */
+.puntajes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+/* Caja individual */
+.puntaje-box {
+  background: #1b1b1b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-weight: 700;
+  color: var(--txt-1);
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1),
+              0 4px 8px rgba(0,0,0,0.4);
+  transition: transform .15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.puntaje-score {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--txt-1);
+}
+
+.puntaje-fecha {
+  font-size: 12px;
+  color: var(--txt-2);
+}
+
+/* Botón desplegable más sutil */
+.toggle-intentos {
+  margin-top: 6px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--txt-2);
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.toggle-intentos:hover {
+  opacity: 1;
+  color: var(--accent-1);
+}
+
+/* Ícono de flecha pequeño */
+.toggle-intentos::after {
+  content: "▼";
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.intentos-extra.abierto + .toggle-intentos::after {
+  transform: rotate(180deg); /* gira flecha */
+}
+
+/* Contenedor extra con animación */
+.intentos-extra {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.35s ease;
+  opacity: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.intentos-extra.abierto {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.puntajes,
+.intentos-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.intento {
+  display: flex;
+  flex-direction: column;   /* Puntaje arriba, fecha abajo */
+  align-items: center;      /* Centrar horizontal */
+  justify-content: center;  /* Centrar vertical */
+  width: 80px;              /* mismo ancho para todas */
+  height: 80px;             /* mismo alto para todas */
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.intento .puntaje {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.intento .fecha {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+    @media (max-width: 768px) {
+      /* .search-header {
+        width: 160px;
+      } */
+    }
+
+
+   

@@ -1,0 +1,204 @@
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background:
+    linear-gradient(180deg, rgba(10,12,20,.85) 0%, rgba(10,12,20,.65) 60%, rgba(10,12,20,0) 100%);
+  backdrop-filter: blur(10px);
+}
+
+/* Barra superior escritorio */
+.header-escritorio{
+  height: 74px;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.header-escritorio .logo{
+  height: 46px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  transform: translateZ(0);
+  transition: transform .15s ease;
+}
+.header-escritorio .logo:hover{
+  transform: scale(1.03);
+}
+
+/* Navegación */
+.header-screen{
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.header-screen li{
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+}
+
+.header-screen a{
+  position: relative;
+  display: inline-block;
+  padding: 10px 2px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #e9edff;
+  text-decoration: none;
+  opacity: .92;
+  transition: opacity .2s ease, transform .06s ease;
+}
+
+/* Subrayado neon al hover */
+.header-screen a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #21d4fd, #7c4dff, #ff7ab6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+  box-shadow: 0 0 14px rgba(124,77,255,.6);
+}
+
+.header-screen a:hover{
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.header-screen a:hover::after{
+  transform: scaleX(1);
+}
+
+/* Íconos (si los agregás en el futuro) */
+.icons{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  color: #e9edff;
+}
+
+/* Móvil */
+@media (max-width: 768px){
+  /* .header-escritorio{
+    height: 66px;
+  } */
+  .header-screen a{
+    font-size: 13px;
+    letter-spacing: .6px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*ESTILO BASKET*/
+   header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(180deg, #0b0b0b 0%, rgba(11,11,11,0.85) 80%, transparent 100%);
+    backdrop-filter: blur(8px);
+  }
+  
+  /* Contenedor */
+  .header-escritorio{
+    height: 74px;
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(12px, 3vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--accent-1);
+  }
+  
+  .header-escritorio .logo{
+    height: 48px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 8px rgba(255,123,0,0.6));
+    transition: transform .15s ease;
+  }
+  .header-escritorio .logo:hover{
+    transform: scale(1.05);
+  }
+  
+  /* Links */
+  .header-screen{
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 18px);
+  }
+  
+  .header-screen li{
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 18px);
+  }
+  
+  .header-screen a{
+    position: relative;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--txt-1);
+    text-decoration: none;
+    padding: 10px 2px;
+    transition: color .2s ease;
+  }
+  
+  .header-screen a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent-1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+  }
+  
+  .header-screen a:hover{
+    color: var(--accent-1);
+  }
+  .header-screen a:hover::after{
+    transform: scaleX(1);
+  }
+  
+  @media(max-width:768px){
+    .header-escritorio{
+      height: 66px;
+    }
+    .header-screen a{
+      font-size: 13px;
+    }
+  }
+  

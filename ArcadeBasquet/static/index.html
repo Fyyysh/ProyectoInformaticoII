@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Top Básquet Arcade</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="header.css">
+</head>
+<body>
+  <!-- Header escritorio -->
+  <header>
+    <div class="header-escritorio">
+            <a href="index.html"><img class="logo" src="img/bolaBasquetr.png" alt="LogoXD"></a>
+        <div class="header-screen">
+            <li>
+                <a href="index.html">HOME</a>
+                <a href="jugador.html">JUGADOR</a>
+                <a href="ranking.html">RANKING</a>
+            </li>
+        </div>
+    </div>     
+</header>
+
+  <div>
+    <h1>Ingresa el nombre</h1>
+      
+    <form>
+      <input type="text" id="nombre" placeholder="Nombre del jugador" required>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <p id="respuesta"></p>
+  </div>
+
+
+  
+
+  <script>
+    const form = document.querySelector("form");
+    const inputNombre = document.getElementById("nombre");
+    const respuesta = document.getElementById("respuesta");
+  
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = inputNombre.value.trim();
+  
+      if (!nombre) return;
+  
+      const res = await fetch("http://localhost:3000/jugador", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre })
+      });
+  
+      const data = await res.json();
+      respuesta.textContent = data.mensaje;
+      inputNombre.value = "";
+    });
+  </script>
+</body>
+</html>

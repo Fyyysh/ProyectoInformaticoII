@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Top Básquet Arcade</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="header.css">
+</head>
+<body>
+  <!-- Header escritorio -->
+  <header>
+    <div class="header-escritorio">
+      <a href="index.html"><img class="logo" src="img/bolaBasquetr.png" alt="LogoXD"></a>
+          
+            <form id="form" class="search-header">
+              <input id="nombre" type="search" placeholder="Ingresa el nombre del jugador...">
+              <button type="submit">Buscar</button>
+            </form>
+      <div class="header-screen">
+        <li>
+          <a href="index.html">HOME</a>
+          <a href="jugador.html">JUGADOR</a>
+          <a href="ranking.html">RANKING</a>
+        </li>
+      </div>
+
+    </div>
+    
+
+
+    </div>
+  </header>
+  
+    
+  <div id="resultados"></div>
+
+  <script>
+    const form = document.getElementById("form");
+    const input = document.getElementById("nombre");
+    const resultadosDiv = document.getElementById("resultados");
+    let todosLosJugadores = [];
+  
+    function renderJugadores(filtro = "") {
+      resultadosDiv.innerHTML = "";
+  
+      const lista = todosLosJugadores.filter(j =>
+        j.nombre.toLowerCase().includes(filtro.toLowerCase())
+      );
+  
+      if (lista.length === 0) {
+        resultadosDiv.innerHTML = "<p>No se encontraron jugadores</p>";
+        return;
+      }
+  
+      lista.forEach(jugador => {
+        const card = document.createElement("div");
+        card.classList.add("jugador-card");
+  
+        // Nombre alineado a la izquierda
+        const titulo = document.createElement("h2");
+        titulo.textContent = jugador.nombre;
+        titulo.classList.add("jugador-nombre");
+        card.appendChild(titulo);
+  
+        // Intentos ordenados
+        const intentosOrdenados = jugador.intentos.sort(
+          (a, b) => b.puntaje_total - a.puntaje_total
+        );
+  
+        // Contenedor principal de intentos
+        const puntajesDiv = document.createElement("div");
+        puntajesDiv.classList.add("puntajes");
+  
+        // Definimos cuántos se muestran inicialmente (ej: 10)
+        const visibles = 9;
+        const primeros = intentosOrdenados.slice(0, visibles);
+        const sobrantes = intentosOrdenados.slice(visibles);
+  
+        // Mostrar primeros intentos
+        primeros.forEach(intento => {
+          puntajesDiv.appendChild(crearCajaPuntaje(intento));
+        });
+        card.appendChild(puntajesDiv);
+  
+        // Si hay más, mostrar “ver más”
+        if (sobrantes.length > 0) {
+          const extraDiv = document.createElement("div");
+          extraDiv.classList.add("intentos-extra");
+  
+          sobrantes.forEach(intento => {
+            extraDiv.appendChild(crearCajaPuntaje(intento));
+          });
+  
+          card.appendChild(extraDiv);
+  
+          const toggle = document.createElement("button");
+          toggle.classList.add("toggle-intentos");
+          toggle.textContent = "Ver más";
+          card.appendChild(toggle);
+  
+          toggle.addEventListener("click", () => {
+            if (extraDiv.classList.contains("abierto")) {
+              extraDiv.classList.remove("abierto");
+              toggle.textContent = "Ver más";
+            } else {
+              extraDiv.classList.add("abierto");
+              toggle.textContent = "Ver menos";
+            }
+          });
+        }
+  
+        resultadosDiv.appendChild(card);
+      });
+    }
+  
+    function crearCajaPuntaje(intento) {
+      const box = document.createElement("div");
+      box.classList.add("puntaje-box");
+  
+      const score = document.createElement("div");
+      score.classList.add("puntaje-score");
+      score.textContent = intento.puntaje_total;
+  
+      const fecha = document.createElement("div");
+      fecha.classList.add("puntaje-fecha");
+      const dateObj = new Date(intento.fecha_hora);
+      fecha.textContent = dateObj.toLocaleDateString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+  
+      box.appendChild(score);
+      box.appendChild(fecha);
+      return box;
+    }
+  
+    async function cargarJugadores() {
+      try {
+        const res = await fetch("http://localhost:3000/jugadores");
+        const data = await res.json();
+        todosLosJugadores = data;
+        renderJugadores();
+      } catch (err) {
+        resultadosDiv.innerHTML = "<p>Error al conectar con el servidor</p>";
+        console.error(err);
+      }
+    }
+  
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderJugadores(input.value.trim());
+    });
+  
+    cargarJugadores();
+  </script>  
+  
+</body>
+</html>

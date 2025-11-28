@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Top Básquet Arcade</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="header.css">
+<style>
+  .ranking-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  /* Top 5 en jerarquía */
+  .top5 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .top-item {
+    background: #1b1b1b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    color: var(--txt-1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  }
+
+  .top-item span.pos {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-1);
+    margin-right: 10px;
+  }
+
+  .top-item .nombre {
+    flex: 1;
+    font-size: 18px;
+  }
+
+  .top-item .puntos {
+    font-size: 18px;
+    color: var(--txt-1);
+  }
+
+  .top-item .fecha {
+    font-size: 14px;
+    color: var(--txt-2);
+    margin-left: 12px;
+  }
+
+  /* Resto de jugadores */
+  .otros {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .otro-item {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--txt-2);
+  }
+
+  .otro-item .nombre {
+    flex: 1;
+  }
+
+  .otro-item .puntos {
+    font-weight: bold;
+    color: var(--txt-1);
+  }
+
+  .otro-item .fecha {
+    font-size: 12px;
+    margin-left: 10px;
+  }
+</style>
+</head>
+<body>
+  <!-- Header escritorio -->
+  <header>
+    <div class="header-escritorio">
+        <a href="index.html"><img class="logo" src="img/bolaBasquetr.png" alt="LogoXD"></a>
+      <div class="header-screen">
+            <li>
+                <a href="index.html">HOME</a>
+                <a href="jugador.html">JUGADOR</a>
+                <a href="ranking.html">RANKING</a>
+            </li>
+        </div>
+    </div>     
+  </header>
+
+  <main class="ranking-container">
+    <h1>🏀 Ranking de Jugadores</h1>
+    <div class="top5" id="top5"></div>
+    <h2>Otros jugadores</h2>
+    <div class="otros" id="otros"></div>
+  </main>
+
+  <script>
+    async function cargarRanking() {
+      try {
+        const res = await fetch("http://localhost:3000/jugadores");
+        const jugadores = await res.json();
+
+        // Ordenar por puntaje máximo
+        jugadores.forEach(j => {
+          j.maxIntento = j.intentos.reduce(
+            (max, i) => i.puntaje_total > max.puntaje_total ? i : max,
+            j.intentos[0]
+          );
+        });
+        jugadores.sort((a, b) => b.maxIntento.puntaje_total - a.maxIntento.puntaje_total);
+
+        const top5Div = document.getElementById("top5");
+        const otrosDiv = document.getElementById("otros");
+
+        jugadores.forEach((j, idx) => {
+          const fecha = new Date(j.maxIntento.fecha_hora).toLocaleDateString("es-AR", {
+            day: "2-digit", month: "2-digit", year: "numeric"
+          });
+
+          if (idx < 5) {
+            // Top 5 grande
+            const item = document.createElement("div");
+            item.classList.add("top-item");
+            item.innerHTML = `
+              <span class="pos">#${idx+1}</span>
+              <span class="nombre">${j.nombre}</span>
+              <span class="puntos">${j.maxIntento.puntaje_total}</span>
+              <span class="fecha">${fecha}</span>
+            `;
+            top5Div.appendChild(item);
+          } else {
+            // El resto chiquito
+            const item = document.createElement("div");
+            item.classList.add("otro-item");
+            item.innerHTML = `
+              <span class="nombre">${j.nombre}</span>
+              <span class="puntos">${j.maxIntento.puntaje_total}</span>
+              <span class="fecha">${fecha}</span>
+            `;
+            otrosDiv.appendChild(item);
+          }
+        });
+      } catch (err) {
+        console.error("Error cargando ranking:", err);
+      }
+    }
+
+    cargarRanking();
+  </script>
+</body>
+</html>
